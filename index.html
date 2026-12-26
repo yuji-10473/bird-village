@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ことり村 — ほのぼの鳥の村づくり</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=0.1.3" />
+</head>
+<body>
+  <div id="app">
+    <!-- 上部HUD -->
+    <header id="top-hud" class="top-hud ui-layer">
+      <div class="hud-card brand-card">
+        <div class="brand-row">
+          <span class="brand-logo">🐦 ことり村</span>
+          <span id="app-version" class="ver-badge">Ver 0.1.3</span>
+          <span id="day-badge" class="chip soft">🌸 1日目</span>
+        </div>
+        <div class="rank-row">
+          <span id="rank-badge" class="rank-pill rank-1">★1 はじまりの止まり木</span>
+          <span id="rank-next" class="rank-next">次のランクまで ♥40</span>
+        </div>
+      </div>
+
+      <div class="hud-card resources-card">
+        <div class="res-item" title="たまご通貨（6秒ごとの収入）">
+          <span class="res-icon">🥚</span>
+          <div class="res-vals">
+            <span id="res-eggs" class="res-num">120</span>
+            <span id="rate-eggs" class="res-rate">+2</span>
+          </div>
+        </div>
+        <div class="res-divider"></div>
+        <div class="res-item" title="もくざい（6秒ごとの収入）">
+          <span class="res-icon">🪵</span>
+          <div class="res-vals">
+            <span id="res-wood" class="res-num">45</span>
+            <span id="rate-wood" class="res-rate">+1</span>
+          </div>
+        </div>
+        <div class="res-divider"></div>
+        <div class="res-item" title="しょくりょう（6秒ごとの収入）">
+          <span class="res-icon">🌾</span>
+          <div class="res-vals">
+            <span id="res-food" class="res-num">24</span>
+            <span id="rate-food" class="res-rate">+1</span>
+          </div>
+        </div>
+        <div class="res-divider"></div>
+        <div class="res-item" title="せきざい（6秒ごとの収入）">
+          <span class="res-icon">🪨</span>
+          <div class="res-vals">
+            <span id="res-stone" class="res-num">20</span>
+            <span id="rate-stone" class="res-rate">+1</span>
+          </div>
+        </div>
+        <div class="res-divider"></div>
+        <div class="res-item" title="村に住んでいる鳥さんの数">
+          <span class="res-icon">🐦</span>
+          <div class="res-vals">
+            <span id="stat-birds" class="res-num">2/2</span>
+            <span class="res-sub">住鳥</span>
+          </div>
+        </div>
+        <div class="res-divider"></div>
+        <div class="res-item" title="村のほのぼの度">
+          <span class="res-icon">♥</span>
+          <div class="res-vals">
+            <span id="stat-happiness" class="res-num">0</span>
+            <span class="res-sub">ほのぼの</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-card controls-card">
+        <button id="btn-villagers" class="pill-btn accent" title="村に住んでいる鳥さんの一覧">🐦 住鳥名簿</button>
+        <button id="btn-shop" class="pill-btn shop-accent" title="ほのぼのPと資源を交換できるショップ">🛍️ ショップ <span id="shop-btn-pts" class="btn-pts">0P</span></button>
+        <button id="btn-season" class="pill-btn" title="季節を切り替える">🌸 春</button>
+        <button id="btn-day-mode" class="pill-btn" title="朝・夕・夜の移ろい切替">🌅 昼夜あり</button>
+        <button id="btn-speed" class="pill-btn" title="時間の速さ">▶ ふつう</button>
+        <button id="btn-bgm" class="pill-btn" title="オルゴールBGMのON/OFF">🎵 BGM OFF</button>
+        <button id="btn-photo" class="pill-btn" title="UIを隠して村を眺める">📷 鑑賞</button>
+        <button id="btn-reset" class="pill-btn danger-soft" title="最初から作り直す">↺</button>
+      </div>
+    </header>
+
+    <!-- 左側（横画面）/ 上部ストリップ（縦画面）：ほのぼのお願い（クエスト） -->
+    <aside id="quest-panel" class="quest-panel ui-layer">
+      <div class="panel-header">
+        <span class="panel-title">📜 ほのぼのお願い</span>
+        <span id="quest-ready-badge" class="quest-ready-badge hidden"></span>
+        <button id="btn-toggle-quests" class="quest-toggle-btn" type="button" aria-expanded="true" title="お願いパネルの開閉">▴</button>
+      </div>
+      <div id="quest-list" class="quest-list"></div>
+    </aside>
+
+    <!-- 村のキャンバス領域 -->
+    <main id="canvas-stage" class="canvas-stage">
+      <canvas id="village-canvas"></canvas>
+
+      <!-- 選択インスペクター -->
+      <aside id="inspector-panel" class="inspector-panel ui-layer hidden">
+        <button id="btn-close-inspector" class="close-x" title="閉じる">×</button>
+        <div id="inspector-body"></div>
+      </aside>
+
+      <!-- カメラズームコントロール -->
+      <div class="camera-controls ui-layer">
+        <button id="btn-zoom-in" class="round-btn" title="拡大">＋</button>
+        <button id="btn-zoom-out" class="round-btn" title="縮小">－</button>
+        <button id="btn-center" class="round-btn" title="村の中心に戻る">⌂</button>
+      </div>
+
+      <!-- トースト通知 -->
+      <div id="toast-container" class="toast-container"></div>
+    </main>
+
+    <!-- 下部：建築＆お世話ドック -->
+    <footer class="bottom-dock ui-layer">
+      <div id="tool-hint" class="tool-hint">🐦 みる・なでるモード：鳥さんをクリックしてなでなで！</div>
+      <div class="dock-shell">
+        <div class="dock-top-row">
+          <div class="mode-group">
+            <button id="btn-inspect" class="mode-btn active">🐦 みる・なでる</button>
+            <button id="btn-remove" class="mode-btn remove">🧹 かたづけ</button>
+          </div>
+          <div id="category-tabs" class="category-tabs"></div>
+        </div>
+        <div id="building-list" class="building-list"></div>
+      </div>
+    </footer>
+
+    <!-- 鑑賞（フォト）モード解除ボタン -->
+    <button id="btn-exit-photo" class="exit-photo-btn">📷 鑑賞モードをおわる</button>
+
+    <!-- 住鳥名簿モーダル -->
+    <div id="villager-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>🐦 ことり村の住鳥名簿</h2>
+          <button id="btn-close-modal" class="close-x">×</button>
+        </div>
+        <p class="modal-sub">「カメラ」を押すと、その鳥さんのところへ移動してなでなでできます♪</p>
+        <div id="villager-grid" class="villager-grid"></div>
+      </div>
+    </div>
+
+    <!-- ショップモーダル -->
+    <div id="shop-modal" class="modal-backdrop hidden">
+      <div class="modal-card shop-modal-card">
+        <div class="modal-header">
+          <h2>🛍️ ことり村ショップ</h2>
+          <button id="btn-close-shop" class="close-x">×</button>
+        </div>
+        <div class="shop-summary">
+          <div class="shop-balance">
+            <span class="shop-balance-label">✨ 保有ほのぼのP</span>
+            <span id="shop-points" class="shop-balance-val">0 P</span>
+          </div>
+          <div id="shop-daily-info" class="shop-daily-info">🌅 毎日 +0 P（1日ごと自動付与）</div>
+        </div>
+        <div id="shop-stock-strip" class="shop-stock-strip"></div>
+        <div class="shop-tabs">
+          <button id="tab-shop-buy" class="shop-tab active" type="button">✨ ポイント → 資源（交換）</button>
+          <button id="tab-shop-sell" class="shop-tab" type="button">💰 資源 → ポイント（売却）</button>
+        </div>
+        <p id="shop-fee-note" class="shop-fee-note">交換・売却ともに手数料 10% が差し引かれます。</p>
+        <div id="shop-grid" class="shop-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js?v=0.1.3"></script>
+</body>
+</html>

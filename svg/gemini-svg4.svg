@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <style>
+      .outline { stroke: #5c4d3c; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+      .outline-red { stroke: #8a161a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .outline-leg { stroke: #8c6a24; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  
+  <g transform="translate(0, 6) scale(1, 0.745)">
+    
+    <g fill="#f0eadb" class="outline">
+      <path d="M 380,350 C 370,220 420,100 508,104 C 460,180 430,270 402,358 Z" />
+      <path d="M 398,358 C 425,240 490,145 562,162 C 505,225 460,295 422,368 Z" />
+      <path d="M 412,365 C 455,275 535,205 588,245 C 530,285 475,335 435,382 Z" />
+      <path d="M 426,378 C 475,310 555,275 582,330 C 525,355 475,375 442,398 Z" />
+      <path d="M 438,395 C 485,370 535,375 538,425 C 495,418 465,415 442,412 Z" />
+    </g>
+
+    
+    <g class="outline-leg">
+      
+      <path d="M 278,688 C 292,690 305,686 310,676 C 302,692 290,700 276,698 Z" fill="#ebd296" />
+      
+      <path d="M 272,625 L 252,702 L 192,732 L 222,732 L 180,762 L 245,745 L 242,768 L 285,745 L 298,748 L 282,705 L 295,625 Z" fill="#f0c14b" />
+      
+      <path d="M 312,630 L 310,705 L 250,745 L 280,745 L 248,780 L 315,755 L 368,770 L 335,710 L 338,630 Z" fill="#f0c14b" />
+      
+      <path d="M 192,732 L 184,736 L 200,735 Z" fill="#fcf7e8" />
+      <path d="M 180,762 L 170,767 L 194,759 Z" fill="#fcf7e8" />
+      <path d="M 250,745 L 242,751 L 260,747 Z" fill="#fcf7e8" />
+      <path d="M 248,780 L 240,785 L 260,776 Z" fill="#fcf7e8" />
+      <path d="M 368,770 L 376,772 L 362,762 Z" fill="#fcf7e8" />
+    </g>
+
+    
+    <path d="M 155,175 C 195,155 245,215 288,282 C 332,350 385,360 422,368 C 462,378 468,425 452,475 C 430,545 380,615 335,642 C 295,645 255,638 232,625 C 218,595 212,565 210,535 C 138,510 100,455 102,380 C 104,315 112,240 155,175 Z" fill="#faf7f0" class="outline" />
+
+    
+    <path d="M 210,535 C 212,565 218,595 232,625 C 255,638 295,645 335,642 C 350,625 365,600 376,572 C 325,565 255,552 210,535 Z" fill="#e8dfd0" />
+    <path d="M 178,295 C 165,335 162,375 182,415 C 195,380 205,345 215,315 C 228,345 238,385 245,425 C 265,390 278,350 282,315 C 265,320 220,305 178,295 Z" fill="#f0e8da" />
+
+    
+    <path d="M 272,418 C 305,392 382,405 422,472 C 435,495 430,522 418,538 C 355,512 292,482 272,445 C 265,432 266,424 272,418 Z" fill="#f2ebdd" class="outline" />
+    <path d="M 312,445 C 345,455 375,475 402,502" fill="none" stroke="#9e8f7b" stroke-width="2" stroke-linecap="round" />
+    <path d="M 305,462 C 338,475 368,495 392,518" fill="none" stroke="#9e8f7b" stroke-width="2" stroke-linecap="round" />
+
+    
+    <path d="M 110,192 C 95,165 105,132 135,122 C 142,102 162,105 172,118 C 185,90 212,88 212,122 C 230,108 242,118 232,145 C 258,155 268,185 250,202 C 232,212 208,185 188,175 C 165,165 135,175 110,192 Z" fill="#e01e24" class="outline-red" />
+
+    
+    <path d="M 118,195 C 122,175 145,165 175,172 C 192,176 202,190 198,205 C 195,218 182,222 178,238 C 175,262 172,290 155,295 C 138,300 112,292 108,268 C 105,248 112,232 118,220 C 115,212 115,202 118,195 Z" fill="#e01e24" class="outline-red" />
+
+    
+    <path d="M 132,198 C 115,198 92,208 82,228 C 98,222 115,218 135,218 Z" fill="#f0c14b" class="outline-leg" />
+    <path d="M 132,215 C 118,218 102,224 95,232 C 112,228 125,226 135,224 Z" fill="#d9a536" class="outline-leg" />
+
+    
+    <ellipse cx="184" cy="224" rx="18" ry="26" transform="rotate(18 184 224)" fill="#f7e28b" class="outline-leg" />
+
+    
+    <g>
+      <circle cx="152" cy="188" r="6.5" fill="#f7e28b" stroke="#5c4d3c" stroke-width="1.5" />
+      <circle cx="152" cy="188" r="3.5" fill="#1a1a1a" />
+      <circle cx="153.5" cy="186.5" r="1.2" fill="#ffffff" />
+    </g>
+  </g>
+</svg>

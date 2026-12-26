@@ -1,0 +1,9 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bird-village:latest
+    ports:
+      - "${PORT:-8084}:80"
+    restart: unless-stopped
